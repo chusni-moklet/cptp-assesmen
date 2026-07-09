@@ -59,6 +59,10 @@ export function SubjectForm() {
             <Input id="phase" name="phase" placeholder="E" required />
           </div>
           <div className="space-y-2">
+            <Label htmlFor="element">Elemen</Label>
+            <Input id="element" name="element" placeholder="Contoh: Menyimak" />
+          </div>
+          <div className="space-y-2">
             <Label htmlFor="cpText">Teks Capaian Pembelajaran</Label>
             <Input id="cpText" name="cpText" placeholder="Peserta didik mampu..." required />
           </div>

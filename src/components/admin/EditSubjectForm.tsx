@@ -20,6 +20,7 @@ export function EditSubjectForm({ subject }: EditSubjectFormProps) {
   const firstCP = subject.cp_contents?.[0]
   const initialCPText = firstCP?.text_narration || ''
   const initialPhase = firstCP?.phase || ''
+  const initialElement = firstCP?.element || ''
   const initialTPText = firstCP?.tp_contents?.map((tp: any) => tp.description).join('\n') || ''
 
   async function handleSubmit(formData: FormData) {
@@ -65,6 +66,10 @@ export function EditSubjectForm({ subject }: EditSubjectFormProps) {
           <div className="space-y-2">
             <Label htmlFor="phase">Fase</Label>
             <Input id="phase" name="phase" defaultValue={initialPhase} placeholder="E" required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="element">Elemen</Label>
+            <Input id="element" name="element" defaultValue={initialElement} placeholder="Contoh: Menyimak" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="cpText">Teks Capaian Pembelajaran</Label>

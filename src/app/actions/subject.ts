@@ -10,7 +10,7 @@ export async function getSubjects() {
     .select(`
       id, name, semester,
       cp_contents (
-        id, phase, text_narration,
+        id, phase, element, text_narration,
         tp_contents (
           id, code, description
         )
@@ -40,6 +40,7 @@ export async function createSubject(formData: FormData) {
   
   // Optionally, create CP if provided
   const phase = formData.get('phase') as string
+  const element = formData.get('element') as string
   const cpText = formData.get('cpText') as string
   const tpText = formData.get('tpText') as string
 
@@ -47,6 +48,7 @@ export async function createSubject(formData: FormData) {
     const { data: cpData, error: cpError } = await supabase.from('cp_contents').insert({
       subject_id: data.id,
       phase,
+      element,
       text_narration: cpText
     }).select().single()
 
@@ -84,6 +86,7 @@ export async function updateSubject(id: string, formData: FormData) {
   const name = formData.get('name') as string
   const semester = formData.get('semester') as string
   const phase = formData.get('phase') as string
+  const element = formData.get('element') as string
   const cpText = formData.get('cpText') as string
   const tpText = formData.get('tpText') as string
 
@@ -102,7 +105,7 @@ export async function updateSubject(id: string, formData: FormData) {
 
   if (cpData) {
     await supabase.from('cp_contents').update({
-      phase, text_narration: cpText
+      phase, element, text_narration: cpText
     }).eq('id', cpData.id)
 
     // Recreate TPs
@@ -122,6 +125,7 @@ export async function updateSubject(id: string, formData: FormData) {
     const { data: newCp } = await supabase.from('cp_contents').insert({
       subject_id: id,
       phase,
+      element,
       text_narration: cpText
     }).select().single()
 

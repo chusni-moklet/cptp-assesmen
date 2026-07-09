@@ -5,9 +5,21 @@ import { Pencil, Trash2 } from 'lucide-react'
 import { getSubjects, deleteSubject } from '@/app/actions/subject'
 import { SubjectForm } from '@/components/admin/SubjectForm'
 import { EditSubjectForm } from '@/components/admin/EditSubjectForm'
+import { SemesterFilter } from '@/components/admin/SemesterFilter'
+import { Suspense } from 'react'
 
-export default async function SubjectsPage() {
+export default async function SubjectsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+  const resolvedSearchParams = await searchParams
   const subjects = await getSubjects()
+  
+  const semesterFilter = typeof resolvedSearchParams.semester === 'string' ? resolvedSearchParams.semester : 'all'
+  const filteredSubjects = semesterFilter === 'all' 
+    ? subjects 
+    : subjects.filter(s => s.semester === semesterFilter)
 
   return (
     <div className="space-y-6">
@@ -16,7 +28,12 @@ export default async function SubjectsPage() {
           <h2 className="text-3xl font-bold tracking-tight">Mata Pelajaran & CP</h2>
           <p className="text-muted-foreground">Kelola Capaian Pembelajaran (CP) dan Tujuan Pembelajaran (TP).</p>
         </div>
-        <SubjectForm />
+        <div className="flex flex-col sm:flex-row gap-2">
+          <Suspense fallback={<div className="h-10 w-[180px] rounded-md bg-muted animate-pulse"></div>}>
+            <SemesterFilter />
+          </Suspense>
+          <SubjectForm />
+        </div>
       </div>
       
       <Card>
@@ -25,26 +42,27 @@ export default async function SubjectsPage() {
           <CardDescription>Kurikulum Merdeka - Semua Fase</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
+          <div className="rounded-md border max-h-[60vh] overflow-auto relative">
             <Table>
-              <TableHeader>
+              <TableHeader className="sticky top-0 bg-card z-10 shadow-sm">
                 <TableRow>
                   <TableHead className="w-[120px]">Mata Pelajaran</TableHead>
                   <TableHead className="w-[100px]">Semester</TableHead>
                   <TableHead className="w-[80px]">Fase</TableHead>
+                  <TableHead className="w-[120px]">Elemen</TableHead>
                   <TableHead className="min-w-[250px]">Capaian Pembelajaran (CP)</TableHead>
                   <TableHead className="min-w-[250px]">Tujuan Pembelajaran (TP)</TableHead>
                   <TableHead className="text-right w-[80px]">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {(!subjects || subjects.length === 0) ? (
+                {(!filteredSubjects || filteredSubjects.length === 0) ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
+                    <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
                       Belum ada data mata pelajaran.
                     </TableCell>
                   </TableRow>
-                ) : subjects.map(item => {
+                ) : filteredSubjects.map(item => {
                   const firstCP = item.cp_contents?.[0]
                   const tpList = firstCP?.tp_contents || []
                   
@@ -53,6 +71,7 @@ export default async function SubjectsPage() {
                       <TableCell className="font-semibold align-top">{item.name}</TableCell>
                       <TableCell className="align-top">{item.semester || '-'}</TableCell>
                       <TableCell className="align-top">{firstCP ? `Fase ${firstCP.phase}` : '-'}</TableCell>
+                      <TableCell className="align-top">{firstCP?.element || '-'}</TableCell>
                       <TableCell className="text-sm text-muted-foreground align-top whitespace-normal">
                         <div className="max-w-[400px] whitespace-pre-wrap">
                           {firstCP?.text_narration || '-'}
