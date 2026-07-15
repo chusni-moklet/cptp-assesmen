@@ -132,7 +132,7 @@ export default function StudentDashboard() {
         </div>
         
         <div className="flex flex-wrap items-center gap-4">
-          <Select value={selectedClassId} onValueChange={(val) => setSelectedClassId(val)}>
+          <Select value={selectedClassId} onValueChange={(val) => setSelectedClassId(val || '')}>
             <SelectTrigger className="w-[170px]">
               <SelectValue placeholder="Pilih Kelas">
                 {selectedClassId === 'all' ? 'Semua Kelas' : uniqueClasses.find((c: any) => c.id === selectedClassId)?.name || 'Pilih Kelas'}
