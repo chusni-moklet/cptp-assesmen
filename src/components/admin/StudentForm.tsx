@@ -49,21 +49,6 @@ export function StudentForm({ classes, expertises }: { classes: any[], expertise
             <Input id="name" name="name" required />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="expertise_id">Expertise (Bidang Keahlian)</Label>
-            <Select name="expertise_id" value={expertiseId} onValueChange={(val) => setExpertiseId(val || '')}>
-              <SelectTrigger>
-                <SelectValue placeholder="Pilih Expertise">
-                  {expertiseId ? expertises?.find(e => String(e.id) === expertiseId)?.name : null}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {expertises?.map(e => (
-                  <SelectItem key={e.id} value={String(e.id)}>{e.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
             <Label htmlFor="class_id">Kelas</Label>
             <Select name="class_id" value={classId} onValueChange={(val) => setClassId(val || '')} required>
               <SelectTrigger>
@@ -74,6 +59,21 @@ export function StudentForm({ classes, expertises }: { classes: any[], expertise
               <SelectContent>
                 {classes?.map(c => (
                   <SelectItem key={c.id} value={String(c.id)}>{c.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="expertise_id">Expertise (Bidang Keahlian)</Label>
+            <Select name="expertise_id" value={expertiseId} onValueChange={(val) => setExpertiseId(val || '')}>
+              <SelectTrigger>
+                <SelectValue placeholder="Pilih Expertise">
+                  {expertiseId ? expertises?.find(e => String(e.id) === expertiseId)?.name : null}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {expertises?.map(e => (
+                  <SelectItem key={e.id} value={String(e.id)}>{e.name}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -215,21 +215,6 @@ export function EditStudentForm({ student, classes, expertises }: { student: any
             <Input id="name" name="name" defaultValue={student.name} required />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="expertise_id">Expertise (Bidang Keahlian)</Label>
-            <Select name="expertise_id" value={expertiseId} onValueChange={(val) => setExpertiseId(val || '')}>
-              <SelectTrigger>
-                <SelectValue placeholder="Pilih Expertise">
-                  {expertiseId ? expertises?.find(e => String(e.id) === expertiseId)?.name : null}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {expertises?.map(e => (
-                  <SelectItem key={e.id} value={String(e.id)}>{e.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
             <Label htmlFor="class_id">Kelas</Label>
             <Select name="class_id" value={classId} onValueChange={(val) => setClassId(val || '')} required>
               <SelectTrigger>
@@ -240,6 +225,21 @@ export function EditStudentForm({ student, classes, expertises }: { student: any
               <SelectContent>
                 {classes?.map(c => (
                   <SelectItem key={c.id} value={String(c.id)}>{c.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="expertise_id">Expertise (Bidang Keahlian)</Label>
+            <Select name="expertise_id" value={expertiseId} onValueChange={(val) => setExpertiseId(val || '')}>
+              <SelectTrigger>
+                <SelectValue placeholder="Pilih Expertise">
+                  {expertiseId ? expertises?.find(e => String(e.id) === expertiseId)?.name : null}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {expertises?.map(e => (
+                  <SelectItem key={e.id} value={String(e.id)}>{e.name}</SelectItem>
                 ))}
               </SelectContent>
             </Select>

@@ -101,6 +101,25 @@ export default function StudentDashboard() {
     return { radarData, subjectsMap }
   }
 
+  const [selectedClassId, setSelectedClassId] = useState<string>('all')
+
+  const uniqueClasses = Array.from(
+    new Map(students.filter(s => s.class_id && s.classes).map(s => [s.class_id, s.classes])).entries()
+  ).map(([id, cls]: any) => ({ id, name: cls.name }))
+
+  const filteredStudents = selectedClassId === 'all' 
+    ? students 
+    : students.filter(s => s.class_id === selectedClassId)
+
+  // Update selected student if the current one is not in the filtered list
+  useEffect(() => {
+    if (filteredStudents.length > 0 && !filteredStudents.find(s => s.id === selectedStudentId)) {
+      setSelectedStudentId(filteredStudents[0].id)
+    } else if (filteredStudents.length === 0) {
+      setSelectedStudentId('')
+    }
+  }, [selectedClassId, filteredStudents, selectedStudentId])
+
   const { radarData, subjectsMap } = processedData()
   const selectedStudent = students.find(s => s.id === selectedStudentId)
 
@@ -112,19 +131,35 @@ export default function StudentDashboard() {
           <p className="text-muted-foreground">Semester Ganjil 2024/2025</p>
         </div>
         
-        <div className="flex items-center gap-4">
-          <Select value={selectedStudentId} onValueChange={setSelectedStudentId}>
-            <SelectTrigger className="w-[200px]">
-              <SelectValue placeholder="Pilih Siswa (Demo)" />
+        <div className="flex flex-wrap items-center gap-4">
+          <Select value={selectedClassId} onValueChange={(val) => setSelectedClassId(val)}>
+            <SelectTrigger className="w-[170px]">
+              <SelectValue placeholder="Pilih Kelas">
+                {selectedClassId === 'all' ? 'Semua Kelas' : uniqueClasses.find((c: any) => c.id === selectedClassId)?.name || 'Pilih Kelas'}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              {students.map(s => (
-                <SelectItem key={s.id} value={s.id}>{s.name} ({s.classes?.name})</SelectItem>
+              <SelectItem value="all">Semua Kelas</SelectItem>
+              {uniqueClasses.map((cls: any) => (
+                <SelectItem key={cls.id} value={cls.id}>{cls.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select value={selectedStudentId} onValueChange={(val) => val && setSelectedStudentId(val)}>
+            <SelectTrigger className="w-[250px]">
+              <SelectValue placeholder="Pilih Siswa (Demo)">
+                {selectedStudent ? selectedStudent.name : "Pilih Siswa (Demo)"}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {filteredStudents.map(s => (
+                <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
               ))}
             </SelectContent>
           </Select>
           
-          <Button variant="outline" className="w-full sm:w-auto">
+          <Button variant="outline" className="w-full sm:w-auto" onClick={() => window.print()}>
             <Printer className="mr-2 h-4 w-4" />
             Cetak / Ekspor
           </Button>

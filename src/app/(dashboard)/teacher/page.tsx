@@ -159,7 +159,7 @@ export default function TeacherDashboard() {
         </div>
         
         <div className="flex gap-2">
-          <Select value={selectedClassId} onValueChange={setSelectedClassId}>
+          <Select value={selectedClassId} onValueChange={(val) => val && setSelectedClassId(val)}>
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Pilih Kelas" />
             </SelectTrigger>
@@ -171,7 +171,7 @@ export default function TeacherDashboard() {
             </SelectContent>
           </Select>
           
-          <Select value={selectedSubjectId} onValueChange={setSelectedSubjectId}>
+          <Select value={selectedSubjectId} onValueChange={(val) => val && setSelectedSubjectId(val)}>
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Pilih Mapel" />
             </SelectTrigger>

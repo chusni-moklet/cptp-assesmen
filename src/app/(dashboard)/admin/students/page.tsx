@@ -35,6 +35,7 @@ export default async function StudentsPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Nama Siswa</TableHead>
+                  <TableHead>Tahun Ajaran</TableHead>
                   <TableHead>Kelas</TableHead>
                   <TableHead>Expertise</TableHead>
                   <TableHead className="text-right">Aksi</TableHead>
@@ -43,13 +44,14 @@ export default async function StudentsPage() {
               <TableBody>
                 {(!students || students.length === 0) ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                    <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
                       Belum ada data siswa.
                     </TableCell>
                   </TableRow>
                 ) : students.map(student => (
                   <TableRow key={student.id}>
                     <TableCell className="font-medium">{student.name}</TableCell>
+                    <TableCell>{student.classes?.academic_year || '-'}</TableCell>
                     <TableCell>{student.classes?.name || '-'}</TableCell>
                     <TableCell>{student.expertises?.name || '-'}</TableCell>
                     <TableCell className="text-right">

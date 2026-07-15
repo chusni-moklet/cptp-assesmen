@@ -7,7 +7,7 @@ export async function getStudents() {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('students')
-    .select('*, classes(name), expertises(name)')
+    .select('*, classes(name, academic_year), expertises(name)')
     .order('created_at', { ascending: false })
   
   if (error) {

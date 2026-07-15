@@ -28,7 +28,34 @@ export async function updateSession(request: NextRequest) {
   )
 
   // refreshing the auth token
-  await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  const isProtectedRoute = 
+    request.nextUrl.pathname.startsWith('/admin') ||
+    request.nextUrl.pathname.startsWith('/teacher') ||
+    request.nextUrl.pathname.startsWith('/student')
+
+  const isAuthRoute = request.nextUrl.pathname.startsWith('/login')
+  
+  if (isProtectedRoute && !user) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
+  }
+
+  // Redirect to /admin if logged in and trying to access /login or /
+  if ((isAuthRoute || request.nextUrl.pathname === '/') && user) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/admin'
+    return NextResponse.redirect(url)
+  }
+
+  // For unauthenticated users hitting /, let them go to login
+  if (request.nextUrl.pathname === '/' && !user) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
+  }
 
   return supabaseResponse
 }

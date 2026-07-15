@@ -8,7 +8,8 @@ export function SemesterFilter() {
   const searchParams = useSearchParams()
   const currentSemester = searchParams.get('semester') || 'all'
 
-  function handleChange(val: string) {
+  function handleChange(val: string | null) {
+    if (!val) return
     const params = new URLSearchParams(searchParams.toString())
     if (val === 'all') {
       params.delete('semester')
