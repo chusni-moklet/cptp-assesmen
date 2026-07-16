@@ -3,7 +3,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
 
-export async function getScores(subjectId: string, classId: string) {
+export async function getScores(subjectIds: string | string[], classId: string) {
   const supabase = await createClient()
   
   let query = supabase
@@ -15,13 +15,19 @@ export async function getScores(subjectId: string, classId: string) {
       score,
       students!inner(class_id)
     `)
-    .eq('subject_id', subjectId)
+
+  if (Array.isArray(subjectIds)) {
+    query = query.in('subject_id', subjectIds)
+  } else {
+    query = query.eq('subject_id', subjectIds)
+  }
 
   if (classId && classId !== 'all') {
     query = query.eq('students.class_id', classId)
   }
 
   const { data, error } = await query
+
 
   if (error) {
     console.error('Error fetching scores:', error)
